@@ -1,0 +1,3 @@
+# Test dependencies only; not copied into initialized documentation projects.
+-r ../assets/requirements.txt
+jsonschema>=4.18,<5

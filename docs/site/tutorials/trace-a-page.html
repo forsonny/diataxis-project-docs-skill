@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find a command in the local site and match it to the Markdown and JSON records.">
+<title>Trace a page from search to source | Diataxis Project Docs Skill</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Diataxis Project Docs Skill</a><span>Documentation</span></header>
+<div class="layout">
+<aside><details class="nav-drawer" open><summary>Browse documentation</summary><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Diataxis Project Docs Skill</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/trace-a-page.html" aria-current="page">Trace a page from search to source</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/rebuild.html">Rebuild these docs</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/commands.html">Generator commands</a></li></ul></section></nav></details></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">Tutorials</p><h1 id="trace-a-page-from-search-to-source">Trace a page from search to source</h1>
+<p>Start with a checkout of this repository and a browser with JavaScript enabled. You can do this exercise offline.</p>
+<h2 id="find-the-page">Find the page</h2>
+<p>Open <code>docs/site/index.html</code> in the browser. Type <code>generator commands</code> in the search field. The first result is <strong>Generator commands</strong>. Press Tab and then Enter to open it. The operations table describes what each command writes.</p>
+<h2 id="find-the-original-text">Find the original text</h2>
+<p>Open <code>docs/reference/commands.md</code> in a text editor. Compare the table with the browser page. Above the Markdown heading, find the line <code>id: generator-commands</code>. That ID connects the human page to its machine-readable records.</p>
+<h2 id="check-the-exports">Check the exports</h2>
+<p>Open <code>docs/manifest.json</code> and find the record with that ID. Its path is <code>reference/commands.md</code>. Find the same record in <code>docs/content.json</code> and locate the table in <code>body_markdown</code>. You can now use the smaller manifest to find a page and read its complete text from the content export. Close the files when finished. The exercise creates no project files.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../how-to/rebuild.html">Rebuild these docs</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>scripts/docs.py</code></li><li><code>assets/site/app.js</code></li><li><code>docs/reference/commands.md</code></li></ul></details></article>
+<footer><p><a href="../source/tutorials/trace-a-page.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../manifest.json" download>Manifest JSON</a> <span aria-hidden="true">·</span> <a href="../manifest.yaml" download>Manifest YAML</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

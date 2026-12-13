@@ -1,0 +1,244 @@
+schema_version: '1.0'
+project:
+  name: Diataxis Project Docs Skill
+  description: Write project documentation in Markdown and build a searchable site and machine-readable
+    exports.
+pages:
+- id: home
+  title: Diataxis Project Docs Skill
+  type: index
+  summary: Choose a task and find the source, site and exports for this skill.
+  audience:
+  - first-time users
+  - maintainers
+  - agents
+  status: verified
+  sources:
+  - SKILL.md
+  - scripts/docs.py
+  related: []
+  path: index.md
+  html_path: index.html
+  source_sha256: c08f98ab476714dee376fcf2ecd7bf526f80e213bdcd9d1dac058880792358c5
+  headings:
+  - level: 1
+    text: Diataxis Project Docs Skill
+    id: diataxis-project-docs-skill
+  - level: 2
+    text: Start here
+    id: start-here
+  - level: 2
+    text: Reading with an agent
+    id: reading-with-an-agent
+  body_markdown: '# Diataxis Project Docs Skill
+
+
+    Use this skill to turn evidence from a repository into documentation for readers and agents. The author
+    checks the project and writes Markdown. The Python generator validates those pages and builds a searchable
+    website and matching JSON and YAML files.
+
+
+    ## Start here
+
+
+    - [Trace a page from search to source](tutorials/trace-a-page.md) to see how the site and exports
+    fit together.
+
+    - [Rebuild these docs](how-to/rebuild.md) after editing a page.
+
+    - [Look up generator commands](reference/commands.md) to choose between checking sources, writing
+    files and checking freshness.
+
+
+    ## Reading with an agent
+
+
+    Select a page by ID or summary in `docs/manifest.json`. Find the same ID in `docs/content.json` for
+    the full Markdown body. Check the review status and inspect the files listed in `sources` before relying
+    on a claim. Both exports are also available as YAML.
+
+    '
+- id: trace-a-page
+  title: Trace a page from search to source
+  type: tutorial
+  summary: Find a command in the local site and match it to the Markdown and JSON records.
+  audience:
+  - first-time users
+  status: verified
+  sources:
+  - scripts/docs.py
+  - assets/site/app.js
+  - docs/reference/commands.md
+  related:
+  - rebuild
+  path: tutorials/trace-a-page.md
+  html_path: tutorials/trace-a-page.html
+  source_sha256: 9d63934849c04accf08adbc3cffb655a69cc373c85aa508937b3122816cb54d8
+  headings:
+  - level: 1
+    text: Trace a page from search to source
+    id: trace-a-page-from-search-to-source
+  - level: 2
+    text: Find the page
+    id: find-the-page
+  - level: 2
+    text: Find the original text
+    id: find-the-original-text
+  - level: 2
+    text: Check the exports
+    id: check-the-exports
+  body_markdown: '# Trace a page from search to source
+
+
+    Start with a checkout of this repository and a browser with JavaScript enabled. You can do this exercise
+    offline.
+
+
+    ## Find the page
+
+
+    Open `docs/site/index.html` in the browser. Type `generator commands` in the search field. The first
+    result is **Generator commands**. Press Tab and then Enter to open it. The operations table describes
+    what each command writes.
+
+
+    ## Find the original text
+
+
+    Open `docs/reference/commands.md` in a text editor. Compare the table with the browser page. Above
+    the Markdown heading, find the line `id: generator-commands`. That ID connects the human page to its
+    machine-readable records.
+
+
+    ## Check the exports
+
+
+    Open `docs/manifest.json` and find the record with that ID. Its path is `reference/commands.md`. Find
+    the same record in `docs/content.json` and locate the table in `body_markdown`. You can now use the
+    smaller manifest to find a page and read its complete text from the content export. Close the files
+    when finished. The exercise creates no project files.
+
+    '
+- id: rebuild
+  title: Rebuild these docs
+  type: how-to
+  summary: Update a reviewed page and check the generated site and exports before committing.
+  audience:
+  - maintainers
+  status: verified
+  sources:
+  - SKILL.md
+  - scripts/docs.py
+  - assets/requirements.txt
+  related:
+  - generator-commands
+  path: how-to/rebuild.md
+  html_path: how-to/rebuild.html
+  source_sha256: 998ca5d2dad1d0f578511e04af9e215bfa82ca2c609bf15364347eaa3e1432bb
+  headings:
+  - level: 1
+    text: Rebuild these docs
+    id: rebuild-these-docs
+  body_markdown: '# Rebuild these docs
+
+
+    Work from the repository root with Python 3.10 or later and the packages in `docs/_tooling/requirements.txt`
+    installed. The commands use `python` for that interpreter.
+
+
+    1. Find the page in `docs/docs.yaml`. Edit the listed Markdown file under `docs/` and keep its ID
+    stable.
+
+    2. Check affected claims against the repository files in `sources`. Run any changed examples. Use
+    `needs-review` while checks are pending and `verified` once they pass.
+
+    3. Run each command in order. Stop on the first error.
+
+
+    ```sh
+
+    python docs/_tooling/docs.py validate --repo . --strict
+
+    python docs/_tooling/docs.py build --repo . --strict
+
+    python docs/_tooling/docs.py build --repo . --strict --check
+
+    ```
+
+
+    The last command checks the generated files without writing. Open `docs/site/index.html` and follow
+    the link to the edited page. Confirm the text matches your source. Keep the generated exports, site
+    and `docs/.diataxis-generated.json` together in the commit.
+
+
+    If the builder reports a manually edited output, preserve the edit and compare it with the source.
+    Transfer intended text changes to Markdown and restore the matching generated file from the same revision
+    as the ownership record before rebuilding.
+
+    '
+- id: generator-commands
+  title: Generator commands
+  type: reference
+  summary: Arguments, write behavior and strict checks for the documentation CLI.
+  audience:
+  - maintainers
+  - agents
+  status: verified
+  sources:
+  - scripts/docs.py
+  - scripts/test_docs.py
+  - references/output-contract.md
+  related:
+  - rebuild
+  path: reference/commands.md
+  html_path: reference/commands.html
+  source_sha256: f416e69184dca6c20f8738701300465ca4c5d5991ca916e67ed879e9cae0f920
+  headings:
+  - level: 1
+    text: Generator commands
+    id: generator-commands
+  - level: 2
+    text: Operations
+    id: operations
+  - level: 2
+    text: Strict checks
+    id: strict-checks
+  body_markdown: '# Generator commands
+
+
+    Run `python scripts/docs.py` from the skill repository root with an operation below. The installed
+    copy at `docs/_tooling/docs.py` supports validation and builds independently. Replace `PATH` with
+    the target repository directory and `NAME` with its display name. Quote values containing spaces.
+
+
+    ## Operations
+
+
+    | Arguments | Effect |
+
+    | --- | --- |
+
+    | `init --repo PATH --project NAME` | Creates a draft index, configuration, contributor instructions
+    and tooling. Refuses an existing `docs/` directory. |
+
+    | `validate --repo PATH` | Checks sources, metadata, local links and anchors without comparing generated
+    files. |
+
+    | `build --repo PATH` | Validates and writes the site, exports and ownership record. |
+
+    | `build --repo PATH --check` | Compares expected and existing outputs without writing. Missing or
+    stale output fails the check. |
+
+
+    ## Strict checks
+
+
+    Add `--strict` to validation or either build form to fail on warnings. These include draft pages,
+    missing evidence on verified non-index pages, unresolved authoring markers, incorrect top-level heading
+    counts and unlisted category pages.
+
+
+    A successful check cannot establish factual accuracy. The generator does not run examples or check
+    external URL availability.
+
+    '

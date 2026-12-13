@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Update a reviewed page and check the generated site and exports before committing.">
+<title>Rebuild these docs | Diataxis Project Docs Skill</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Diataxis Project Docs Skill</a><span>Documentation</span></header>
+<div class="layout">
+<aside><details class="nav-drawer" open><summary>Browse documentation</summary><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Diataxis Project Docs Skill</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/trace-a-page.html">Trace a page from search to source</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/rebuild.html" aria-current="page">Rebuild these docs</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/commands.html">Generator commands</a></li></ul></section></nav></details></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><h1 id="rebuild-these-docs">Rebuild these docs</h1>
+<p>Work from the repository root with Python 3.10 or later and the packages in <code>docs/_tooling/requirements.txt</code> installed. The commands use <code>python</code> for that interpreter.</p>
+<ol>
+<li>Find the page in <code>docs/docs.yaml</code>. Edit the listed Markdown file under <code>docs/</code> and keep its ID stable.</li>
+<li>Check affected claims against the repository files in <code>sources</code>. Run any changed examples. Use <code>needs-review</code> while checks are pending and <code>verified</code> once they pass.</li>
+<li>Run each command in order. Stop on the first error.</li>
+</ol>
+<pre><code class="language-sh">python docs/_tooling/docs.py validate --repo . --strict
+python docs/_tooling/docs.py build --repo . --strict
+python docs/_tooling/docs.py build --repo . --strict --check
+</code></pre>
+<p>The last command checks the generated files without writing. Open <code>docs/site/index.html</code> and follow the link to the edited page. Confirm the text matches your source. Keep the generated exports, site and <code>docs/.diataxis-generated.json</code> together in the commit.</p>
+<p>If the builder reports a manually edited output, preserve the edit and compare it with the source. Transfer intended text changes to Markdown and restore the matching generated file from the same revision as the ownership record before rebuilding.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../reference/commands.html">Generator commands</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>SKILL.md</code></li><li><code>scripts/docs.py</code></li><li><code>assets/requirements.txt</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/rebuild.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../manifest.json" download>Manifest JSON</a> <span aria-hidden="true">·</span> <a href="../manifest.yaml" download>Manifest YAML</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

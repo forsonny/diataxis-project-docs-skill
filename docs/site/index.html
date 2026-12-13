@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose a task and find the source, site and exports for this skill.">
+<title>Diataxis Project Docs Skill | Diataxis Project Docs Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/search-data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-root="">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">Diataxis Project Docs Skill</a><span>Documentation</span></header>
+<div class="layout">
+<aside><details class="nav-drawer" open><summary>Browse documentation</summary><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="index.html" aria-current="page">Diataxis Project Docs Skill</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="tutorials/trace-a-page.html">Trace a page from search to source</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="how-to/rebuild.html">Rebuild these docs</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="reference/commands.html">Generator commands</a></li></ul></section></nav></details></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">Home</p><h1 id="diataxis-project-docs-skill">Diataxis Project Docs Skill</h1>
+<p>Use this skill to turn evidence from a repository into documentation for readers and agents. The author checks the project and writes Markdown. The Python generator validates those pages and builds a searchable website and matching JSON and YAML files.</p>
+<h2 id="start-here">Start here</h2>
+<ul>
+<li><a href="tutorials/trace-a-page.html">Trace a page from search to source</a> to see how the site and exports fit together.</li>
+<li><a href="how-to/rebuild.html">Rebuild these docs</a> after editing a page.</li>
+<li><a href="reference/commands.html">Look up generator commands</a> to choose between checking sources, writing files and checking freshness.</li>
+</ul>
+<h2 id="reading-with-an-agent">Reading with an agent</h2>
+<p>Select a page by ID or summary in <code>docs/manifest.json</code>. Find the same ID in <code>docs/content.json</code> for the full Markdown body. Check the review status and inspect the files listed in <code>sources</code> before relying on a claim. Both exports are also available as YAML.</p>
+<details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>SKILL.md</code></li><li><code>scripts/docs.py</code></li></ul></details></article>
+<footer><p><a href="source/index.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="manifest.json" download>Manifest JSON</a> <span aria-hidden="true">·</span> <a href="manifest.yaml" download>Manifest YAML</a> <span aria-hidden="true">·</span> <a href="content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

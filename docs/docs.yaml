@@ -1,0 +1,9 @@
+schema_version: '1.0'
+project:
+  name: Diataxis Project Docs Skill
+  description: Write project documentation in Markdown and build a searchable site and machine-readable exports.
+pages:
+- index.md
+- tutorials/trace-a-page.md
+- how-to/rebuild.md
+- reference/commands.md
