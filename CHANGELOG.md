@@ -8,3 +8,5 @@
 - The Python CLI initializes documentation, validates Markdown and builds a searchable static site with JSON and YAML exports.
 - The skill's own documentation includes a guided exercise, rebuild instructions and a command reference.
 - Optional Codex and Claude Code hooks request a documentation review and any needed updates at task completion.
+- The README covers agent installation, documentation builds and optional task completion hooks.
+- The skill is distributed under the Apache License 2.0.

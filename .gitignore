@@ -1,0 +1,12 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+/.claude/settings.local.json
+/.codex/config.toml
+/.codex/hooks.json

@@ -1,5 +1,6 @@
 ---
 name: "diataxis-project-docs"
+license: Apache-2.0
 description: "Create, audit, or maintain project documentation with Diátaxis: tutorials, how-to guides, reference, and explanation, with Markdown sources, JSON/YAML exports, and a static HTML site. Use for codebase documentation and docs/ organization, not isolated prose edits, generic Diátaxis questions, or unrelated publishing."
 ---
 
