@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- The README includes a Diataxis banner, linked badges and installation instructions for the release ZIP and GitHub package.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

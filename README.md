@@ -1,6 +1,10 @@
-<img src="assets/icon.svg" width="48" height="48" alt="">
+# ![Diátaxis Project Docs](assets/banner.svg)
 
-# Diataxis Project Docs
+[![Latest release](https://img.shields.io/github/v/release/forsonny/diataxis-project-docs-skill?color=2563eb)](https://github.com/forsonny/diataxis-project-docs-skill/releases/latest)
+[![Package publishing status](https://img.shields.io/github/actions/workflow/status/forsonny/diataxis-project-docs-skill/package.yml?label=package)](https://github.com/forsonny/diataxis-project-docs-skill/actions/workflows/package.yml)
+[![Agent Skills: SKILL.md](https://img.shields.io/badge/Agent%20Skills-SKILL.md-087e76)](SKILL.md)
+[![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-2563eb)](#build-a-standalone-site)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-64748b)](LICENSE)
 
 Give your coding agent a way to write and maintain documentation from the code it can inspect. The skill guides the agent through checking commands, reading tests, writing for a specific reader, and verifying examples. You can use it with an existing documentation site or start a Markdown project with the bundled Python generator.
 
@@ -38,6 +42,12 @@ npx skills list -g
 ```
 
 **For teams**, review and commit the project’s `skills-lock.json` if you want teammates to restore the selection. Run `npx skills install` from a checkout containing that file. The CLI restores into `.agents/skills/`. To create a separate Claude Code copy, run the project install command with `-a claude-code --copy`.
+
+### Install a specific release
+
+Download `diataxis-project-docs-1.0.0.zip` and `SHA256SUMS.txt` from [release v1.0.0](https://github.com/forsonny/diataxis-project-docs-skill/releases/tag/v1.0.0). Compare the ZIP's SHA-256 digest with the checksum before extracting it. Place the enclosed `diataxis-project-docs` folder directly inside your agent's skill directory from the table above.
+
+The [GitHub Packages distribution](https://github.com/forsonny/diataxis-project-docs-skill/pkgs/npm/diataxis-project-docs) is `@forsonny/diataxis-project-docs@1.0.0` on `https://npm.pkg.github.com`. Registry access requires authentication. The release ZIP is available without signing in.
 
 ### Install manually with the Agent Skills layout
 
