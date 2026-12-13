@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
 ### Added
 
 - The Diataxis Project Docs skill guides repository inspection, page authoring and review.
@@ -10,3 +12,4 @@
 - Optional Codex and Claude Code hooks request a documentation review and any needed updates at task completion.
 - The README covers agent installation, documentation builds and optional task completion hooks.
 - The skill is distributed under the Apache License 2.0.
+- The distribution includes a standalone skill ZIP and an npm package manifest for GitHub Packages.

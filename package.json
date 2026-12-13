@@ -1,0 +1,22 @@
+{
+  "name": "@forsonny/diataxis-project-docs",
+  "version": "1.0.0",
+  "description": "Agent Skill for Diataxis documentation, searchable HTML and structured exports.",
+  "author": "forsonny",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/forsonny/diataxis-project-docs-skill.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "SKILL.md",
+    "agents/",
+    "assets/",
+    "references/",
+    "scripts/docs.py",
+    "scripts/docs_hook.py"
+  ]
+}
