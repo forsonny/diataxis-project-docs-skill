@@ -130,15 +130,19 @@ pages:
   - SKILL.md
   - scripts/docs.py
   - assets/requirements.txt
+  - scripts/docs_hook.py
   related:
   - generator-commands
   path: how-to/rebuild.md
   html_path: how-to/rebuild.html
-  source_sha256: 998ca5d2dad1d0f578511e04af9e215bfa82ca2c609bf15364347eaa3e1432bb
+  source_sha256: 53d07b939629a9bc48aab0945d0483be9147891dc06e6b4fd716580aef22ad05
   headings:
   - level: 1
     text: Rebuild these docs
     id: rebuild-these-docs
+  - level: 2
+    text: Check an automatic update
+    id: check-an-automatic-update
   body_markdown: '# Rebuild these docs
 
 
@@ -174,6 +178,21 @@ pages:
     If the builder reports a manually edited output, preserve the edit and compare it with the source.
     Transfer intended text changes to Markdown and restore the matching generated file from the same revision
     as the ownership record before rebuilding.
+
+
+    ## Check an automatic update
+
+
+    When the optional `scripts/docs_hook.py` command is registered for both `UserPromptSubmit` and `Stop`
+    in Codex or Claude Code, the first event records a fingerprint of Git status and changed file metadata.
+    At completion, a different fingerprint asks the agent to review the task, update affected docs and
+    verify the result. An unchanged fingerprint skips the review. Outside Git, a working directory containing
+    `docs/` or `README.md` can trigger a review on every task.
+
+
+    Check the agent''s report and inspect the resulting diff. If the agent could not rebuild, run the
+    commands above. The hook requests one review and skips an active stop continuation. It grants no permission
+    to commit, push or publish.
 
     '
 - id: generator-commands

@@ -70,15 +70,19 @@ pages:
   - SKILL.md
   - scripts/docs.py
   - assets/requirements.txt
+  - scripts/docs_hook.py
   related:
   - generator-commands
   path: how-to/rebuild.md
   html_path: how-to/rebuild.html
-  source_sha256: 998ca5d2dad1d0f578511e04af9e215bfa82ca2c609bf15364347eaa3e1432bb
+  source_sha256: 53d07b939629a9bc48aab0945d0483be9147891dc06e6b4fd716580aef22ad05
   headings:
   - level: 1
     text: Rebuild these docs
     id: rebuild-these-docs
+  - level: 2
+    text: Check an automatic update
+    id: check-an-automatic-update
 - id: generator-commands
   title: Generator commands
   type: reference

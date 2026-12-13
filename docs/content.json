@@ -99,22 +99,28 @@
       "sources": [
         "SKILL.md",
         "scripts/docs.py",
-        "assets/requirements.txt"
+        "assets/requirements.txt",
+        "scripts/docs_hook.py"
       ],
       "related": [
         "generator-commands"
       ],
       "path": "how-to/rebuild.md",
       "html_path": "how-to/rebuild.html",
-      "source_sha256": "998ca5d2dad1d0f578511e04af9e215bfa82ca2c609bf15364347eaa3e1432bb",
+      "source_sha256": "53d07b939629a9bc48aab0945d0483be9147891dc06e6b4fd716580aef22ad05",
       "headings": [
         {
           "level": 1,
           "text": "Rebuild these docs",
           "id": "rebuild-these-docs"
+        },
+        {
+          "level": 2,
+          "text": "Check an automatic update",
+          "id": "check-an-automatic-update"
         }
       ],
-      "body_markdown": "# Rebuild these docs\n\nWork from the repository root with Python 3.10 or later and the packages in `docs/_tooling/requirements.txt` installed. The commands use `python` for that interpreter.\n\n1. Find the page in `docs/docs.yaml`. Edit the listed Markdown file under `docs/` and keep its ID stable.\n2. Check affected claims against the repository files in `sources`. Run any changed examples. Use `needs-review` while checks are pending and `verified` once they pass.\n3. Run each command in order. Stop on the first error.\n\n```sh\npython docs/_tooling/docs.py validate --repo . --strict\npython docs/_tooling/docs.py build --repo . --strict\npython docs/_tooling/docs.py build --repo . --strict --check\n```\n\nThe last command checks the generated files without writing. Open `docs/site/index.html` and follow the link to the edited page. Confirm the text matches your source. Keep the generated exports, site and `docs/.diataxis-generated.json` together in the commit.\n\nIf the builder reports a manually edited output, preserve the edit and compare it with the source. Transfer intended text changes to Markdown and restore the matching generated file from the same revision as the ownership record before rebuilding.\n"
+      "body_markdown": "# Rebuild these docs\n\nWork from the repository root with Python 3.10 or later and the packages in `docs/_tooling/requirements.txt` installed. The commands use `python` for that interpreter.\n\n1. Find the page in `docs/docs.yaml`. Edit the listed Markdown file under `docs/` and keep its ID stable.\n2. Check affected claims against the repository files in `sources`. Run any changed examples. Use `needs-review` while checks are pending and `verified` once they pass.\n3. Run each command in order. Stop on the first error.\n\n```sh\npython docs/_tooling/docs.py validate --repo . --strict\npython docs/_tooling/docs.py build --repo . --strict\npython docs/_tooling/docs.py build --repo . --strict --check\n```\n\nThe last command checks the generated files without writing. Open `docs/site/index.html` and follow the link to the edited page. Confirm the text matches your source. Keep the generated exports, site and `docs/.diataxis-generated.json` together in the commit.\n\nIf the builder reports a manually edited output, preserve the edit and compare it with the source. Transfer intended text changes to Markdown and restore the matching generated file from the same revision as the ownership record before rebuilding.\n\n## Check an automatic update\n\nWhen the optional `scripts/docs_hook.py` command is registered for both `UserPromptSubmit` and `Stop` in Codex or Claude Code, the first event records a fingerprint of Git status and changed file metadata. At completion, a different fingerprint asks the agent to review the task, update affected docs and verify the result. An unchanged fingerprint skips the review. Outside Git, a working directory containing `docs/` or `README.md` can trigger a review on every task.\n\nCheck the agent's report and inspect the resulting diff. If the agent could not rebuild, run the commands above. The hook requests one review and skips an active stop continuation. It grants no permission to commit, push or publish.\n"
     },
     {
       "id": "generator-commands",
